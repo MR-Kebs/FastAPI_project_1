@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Редактирование поста</h1>
+    <form method="post" action="/posts/{{ post.id }}/edit">
+        <div class="form-group">
+            <label for="title">Заголовок</label>
+            <input type="text" id="title" name="title" value="{{ post.title }}" required class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="body">Текст</label>
+            <textarea id="body" name="body" rows="10" required class="form-control">{{ post.body }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a href="/posts/{{ post.id }}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

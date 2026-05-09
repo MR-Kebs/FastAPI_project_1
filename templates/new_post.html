@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Новый пост</h1>
+    <form method="post" action="/posts/new">
+        <div class="form-group">
+            <label for="title">Заголовок</label>
+            <input type="text" id="title" name="title" required class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="body">Текст</label>
+            <textarea id="body" name="body" rows="10" required class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Опубликовать</button>
+        <a href="/" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}
